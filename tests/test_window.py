@@ -355,6 +355,93 @@ class WindowTest(unittest.TestCase):
         self.w.actions_["auto_update"].trigger()
         self.assertFalse(self.cfg["update_check"])
 
+    def test_animated_picture_plays_and_stops(self):
+        frames = [Image.new("RGB", (300, 200), (c, 0, 0)) for c in (10, 120, 240)]
+        for name in ("0.gif", "0.webp"):
+            with self.subTest(name):
+                kw = {"lossless": True} if name.endswith("webp") else {}
+                frames[0].save(self.pics / name, save_all=True, append_images=frames[1:], duration=30, loop=0, **kw)
+                self.open(self.pics / name)
+                seen = set()
+
+                def all_seen():
+                    seen.add(self.red() // 60)
+                    return len(seen) == 3
+                self.wait(all_seen)
+                self.w.zoom(1.5)
+                scale = self.w.canvas.scale
+                seen.clear()
+                self.wait(all_seen)                 # 확대해도 이어서 움직이고 배율이 그대로다
+                self.assertEqual(self.w.canvas.scale, scale)
+                self.w.canvas.set_mode("fit")
+                self.w.resize(500, 340)             # 창보다 커서 줄여 읽는 경우
+                self.wait(lambda: self.w.canvas.pictures[0].image.width() <= 500)
+                self.w.go(self.w.count - 1)
+                self.shown()
+                self.assertIsNone(self.w._movie)
+                self.assertEqual(self.red(), 180)
+                (self.pics / name).unlink()         # 파일을 붙잡고 있지 않다
+
+    def test_comic_opens_where_reading_stopped(self):
+        a = self.comic([(200, 300)] * 6)
+        self.open(a)
+        self.w.go(3)
+        self.open(self.pics)
+        self.open(a)
+        self.assertEqual(self.w.index, 3)
+        self.assertIn("4", self.w.note.text())
+        self.assertNotIn("c.cbz", str(self.cfg["comic_pages"]))
+        self.w.close()
+        self.assertEqual(len(Config(self.d / "settings.json")["comic_pages"]), 1)
+        self.w.open_path(a)
+        self.w.go(5)                                # 끝까지 읽었으면 처음부터
+        self.w.open_path(self.pics)
+        self.w.open_path(a)
+        self.assertEqual(self.w.index, 0)
+        self.w.go(2)
+        self.w.open_path(a)                         # 보던 만화를 다시 열어도 그 쪽
+        self.assertEqual(self.w.index, 2)
+        self.w._close_source()
+        self.assertEqual(Config(self.d / "none.json")["comic_pages"], {})
+
+    def test_next_and_previous_comic(self):
+        data = self.comic([(200, 300)] * 2).read_bytes()
+        (self.d / "c.cbz").unlink()
+        for n in ("book 2.cbz", "book 10.zip", "book 1.cbz"):
+            (self.d / n).write_bytes(data)
+        self.open(self.d / "book 2.cbz")
+        self.w.step(1)
+        self.assertFalse(self.w.note.isVisible())
+        self.w.step(1)
+        self.assertEqual(self.w.note.text(), i18n.tr("comic_end"))
+        self.key(Qt.Key.Key_BracketRight)
+        self.assertEqual((self.w.source.path.name, self.w.index), ("book 10.zip", 0))
+        self.key(Qt.Key.Key_BracketRight)
+        self.assertEqual(self.w.note.text(), i18n.tr("last_comic"))
+        self.key(Qt.Key.Key_BracketLeft)
+        self.key(Qt.Key.Key_BracketLeft)
+        self.assertEqual(self.w.source.path.name, "book 1.cbz")
+        self.open(self.pics)
+        self.assertFalse(self.w.actions_["next_comic"].isVisible())
+
+    def test_double_click_and_hidden_cursor(self):
+        self.open(self.pics)
+        QTest.mouseDClick(self.w.canvas, Qt.MouseButton.LeftButton)
+        self.assertTrue(self.w.isFullScreen())
+        self.w._hide_cursor()
+        self.assertEqual(self.w.canvas.cursor().shape(), Qt.CursorShape.BlankCursor)
+        QTest.mouseDClick(self.w.canvas, Qt.MouseButton.LeftButton)
+        self.assertFalse(self.w.isFullScreen())
+        self.assertNotEqual(self.w.canvas.cursor().shape(), Qt.CursorShape.BlankCursor)
+        self.w._hide_cursor()
+        self.assertNotEqual(self.w.canvas.cursor().shape(), Qt.CursorShape.BlankCursor)
+
+    def test_reveal_selects_the_file(self):
+        self.open(self.pics / "2.png")
+        with patch("owlview_app.ui.window.subprocess.Popen") as run:
+            self.w.reveal()
+        self.assertIn(f'/select,"{self.pics / "2.png"}"', run.call_args[0][0])
+
 
 if __name__ == "__main__":
     unittest.main()

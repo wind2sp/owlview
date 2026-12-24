@@ -1,6 +1,7 @@
 """경로와 설정."""
 from __future__ import annotations
 
+import copy
 import json
 import os
 import sys
@@ -26,6 +27,7 @@ DEFAULTS = {
     "size": [1280, 800],
     "maximized": False,
     "copy_folder": "",
+    "comic_pages": {},          # 만화마다 읽던 쪽. 파일 이름 대신 경로를 바꾼 값으로 적는다
     "update_check": True,       # 하루 한 번 새 버전 확인
     "last_check": "",
     "skip_version": "",
@@ -39,7 +41,7 @@ def resource(*parts: str) -> Path:
 
 class Config(dict):
     def __init__(self, path: Path | None = None):
-        super().__init__(DEFAULTS)
+        super().__init__(copy.deepcopy(DEFAULTS))
         self.path = path or CONFIG_DIR / "settings.json"
         try:
             data = json.loads(self.path.read_text("utf-8"))

@@ -12,11 +12,13 @@ Owlview is an image viewer for Windows that opens both photos and comics. It rea
 Photos
 • Fit to window, actual size, fit width, zoom, rotate, full screen, slideshow
 • Info panel with camera, lens, exposure, date and location coordinates
+• Plays animated GIF and WebP files
 • Copy the current photo to another folder or move it to the Recycle Bin
 
 Comics
 • Opens ZIP and CBZ files without extracting them
 • Two pages, right to left, or one long webtoon strip
+• Opens a comic at the page where you stopped; press ] for the next comic in the folder
 • Repairs garbled Korean file names inside ZIP files
 
 Window
@@ -24,7 +26,7 @@ Window
 • Languages: 한국어, English, 日本語, 简体中文
 
 Formats: JPG, PNG, GIF, WebP, BMP, TIFF, SVG, ICO, TGA, AVIF, PSD (flattened image), JPEG 2000, DDS, ZIP, CBZ
-Not supported yet: animated GIF playback, HEIC, RAW, RAR, 7z
+Not supported yet: HEIC, RAW, RAR, 7z
 
 Installing Owlview does not change your default apps. To make it the default, choose Menu › Settings › Set as default app and pick Owlview in the Windows settings page that opens.
 

@@ -1,0 +1,34 @@
+{
+ "ko": [
+  "움직이는 GIF와 WebP를 재생해요.",
+  "만화를 다시 열면 읽던 쪽부터 열어요. 끝까지 읽은 만화는 처음부터 열어요.",
+  "] 키로 같은 폴더의 다음 만화, [ 키로 이전 만화를 열어요.",
+  "그림을 두 번 누르면 전체 화면으로 바뀌어요. 전체 화면에서 마우스를 2초 동안 움직이지 않으면 화살표가 사라져요.",
+  "메뉴에 '탐색기에서 보기'(Ctrl+E)를 넣었어요.",
+  "시작 화면 안내를 '사진 또는 폴더를 여기에 놓으세요'로 바꿨어요."
+ ],
+ "en": [
+  "Animated GIF and WebP files now play.",
+  "A comic opens at the page where you stopped. A finished comic opens at the first page.",
+  "Press ] for the next comic in the folder and [ for the previous one.",
+  "Double-click a picture for full screen. In full screen, the mouse pointer hides after 2 seconds without movement.",
+  "Added \"Show in File Explorer\" (Ctrl+E) to the menu.",
+  "The start screen now says you can drop pictures or a folder."
+ ],
+ "ja": [
+  "アニメーション GIF と WebP を再生できるようになりました。",
+  "マンガは前回読んだページから開きます。最後まで読んだマンガは最初から開きます。",
+  "] キーで同じフォルダーの次のマンガ、[ キーで前のマンガを開きます。",
+  "画像をダブルクリックすると全画面表示になります。全画面表示中にマウスを 2 秒動かさないと、ポインターが消えます。",
+  "メニューに「エクスプローラーで表示」(Ctrl+E) を追加しました。",
+  "開始画面の文言を「写真またはフォルダー」に変更しました。"
+ ],
+ "zh": [
+  "现在可以播放 GIF 和 WebP 动画。",
+  "漫画会从上次读到的页打开，已读完的漫画从第一页打开。",
+  "按 ] 键打开同一文件夹中的下一部漫画，按 [ 键打开上一部。",
+  "双击图片进入全屏。全屏时鼠标 2 秒不动，指针会自动隐藏。",
+  "菜单中新增“在文件资源管理器中显示”(Ctrl+E)。",
+  "起始界面的提示文字改为“图片或文件夹”。"
+ ]
+}

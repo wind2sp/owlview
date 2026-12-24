@@ -19,6 +19,7 @@ class DecodeError(Exception):
 class Picture:
     image: QImage
     full: QSize                 # 회전 정보를 적용한 원본 크기
+    animated: bool = False      # 움직이는 GIF·WebP
 
     @property
     def is_full(self) -> bool:
@@ -55,9 +56,10 @@ def decode(data: bytes, box: QSize | None = None) -> Picture:
             want = fit(full, box)
             if want != full:
                 r.setScaledSize(want.transposed() if turned else want)
+        moving = r.supportsAnimation() and r.imageCount() > 1
         img = r.read()
         if not img.isNull():
-            return Picture(_srgb(img), full if raw.isValid() else img.size())
+            return Picture(_srgb(img), full if raw.isValid() else img.size(), moving)
     return _decode_pillow(data, box, r.errorString())
 
 

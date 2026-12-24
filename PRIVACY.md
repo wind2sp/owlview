@@ -4,7 +4,9 @@ Owlview has no account and no server. It does not send your pictures, file names
 
 - **Settings** are stored in `%APPDATA%\Owlview`: display options, window size, language, the folder you last copied
   pictures to, the date of the last update check and the version you chose to skip.
-  Owlview does not keep a list of the files you open.
+  For comics, Owlview also stores the page where you stopped, for up to 300 files. Each file is stored as a code made
+  from its path (a hash), not as a name. Owlview does not store the names or paths of
+  the files you open.
 - **File associations** are registered for the current user (HKCU) at install and removed at uninstall.
   The portable version registers them when you choose "Set as default app"; `Owlview.exe --unregister-shell` removes them.
 - **Location in photos:** the info panel shows the coordinates stored in a photo. They are read on your computer and not looked up online.
@@ -20,7 +22,8 @@ Contact: wind2sp@9rowpar.com
 뷰엉이는 계정도 서버도 없어요. 사진, 파일 이름, 사용 기록을 어디에도 보내지 않아요.
 
 - **설정**은 `%APPDATA%\Owlview`에 저장해요. 보기 설정, 창 크기, 언어, 마지막으로 복사한 폴더, 업데이트를 확인한 날짜와
-  건너뛴 버전이에요. 연 파일 목록은 남기지 않아요.
+  건너뛴 버전이에요. 만화는 읽던 쪽 번호도 저장해요.
+  최근 만화 300개까지이고, 파일은 이름 대신 경로로 만든 해시값으로 구분해요. 연 파일의 이름이나 경로는 저장하지 않아요.
 - **파일 연결**은 설치할 때 지금 사용자(HKCU)에만 등록하고 제거할 때 지워요. zip판은 **기본 앱으로 정하기**를 누를 때
   등록하고, `Owlview.exe --unregister-shell`로 지울 수 있어요.
 - **사진 속 위치:** 정보 칸은 사진에 저장된 좌표를 보여 줘요. 이 PC에서 읽기만 하고 인터넷으로 찾아보지 않아요.

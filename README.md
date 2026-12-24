@@ -11,8 +11,9 @@ A free, open-source image viewer for Windows that opens both photos and ZIP/CBZ 
 ## What it does
 
 - **Loads ahead.** Pictures are read at window size first, and the pages before and after are loaded while you look at the current one.
-- **Photos.** Fit to window, actual size, fit width, zoom, rotate, slideshow. The info panel shows the camera, lens, exposure, date and location coordinates.
+- **Photos.** Fit to window, actual size, fit width, zoom, rotate, slideshow. Plays animated GIF and WebP files. The info panel shows the camera, lens, exposure, date and location coordinates.
 - **Comics.** Opens ZIP and CBZ files without extracting them. Two pages, right to left, or one long webtoon strip.
+  A comic opens at the page where you stopped, and `]` opens the next comic in the folder.
   Garbled Korean file names inside ZIP files are repaired.
 - **A bar you can hide.** Press `B` to turn off the bottom bar and `T` to turn off the thumbnails. With the bar off, move the mouse to
   the bottom edge to bring it up for a moment.
@@ -22,7 +23,7 @@ A free, open-source image viewer for Windows that opens both photos and ZIP/CBZ 
 ![Two comic pages, read right to left](docs/screens/comic-en.png)
 
 **Formats:** JPG, PNG, GIF, WebP, BMP, TIFF, SVG, ICO, TGA, AVIF, PSD (flattened image), JPEG 2000, DDS, and ZIP/CBZ archives.
-**Not supported yet:** animated GIF playback, HEIC, RAW, RAR and 7z.
+**Not supported yet:** HEIC, RAW, RAR and 7z.
 
 ## Keys
 
@@ -31,8 +32,9 @@ A free, open-source image viewer for Windows that opens both photos and ZIP/CBZ 
 | `←` `→`, wheel | previous, next | `4` `5` `6` | one page, two pages, webtoon |
 | `Ctrl`+wheel, `+` `-` | zoom | `J` | right to left |
 | `1` `2` `3` | fit, actual size, fit width | `B` `T` `I` | bottom bar, thumbnails, info |
-| `R` | rotate | `F11` or `F` | full screen |
+| `R` | rotate | `F11`, `F`, double-click | full screen |
 | `S` | slideshow | `C`, `Ctrl+C` | copy to folder, copy image |
+| `[` `]` | previous, next comic | `Ctrl+E` | show in File Explorer |
 
 ## Install
 
@@ -70,12 +72,13 @@ Code signing is described in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 ![뷰엉이로 사진을 보는 화면](docs/screens/photo-ko.png)
 
 - **미리 읽기:** 그림을 창 크기에 맞춰 줄여 읽고, 보는 동안 앞뒤 그림을 미리 읽어 둬요.
-- **사진:** 창 맞춤, 원본 크기, 폭 맞춤, 확대, 회전, 슬라이드쇼. 정보 칸에서 카메라, 렌즈, 노출, 찍은 날짜, 위치 좌표를 볼 수 있어요.
-- **만화:** ZIP·CBZ를 풀지 않고 열어요. 두 쪽 보기, 오른쪽부터 읽기, 세로로 이어 보는 웹툰 보기가 있어요. ZIP 안의 깨진 한글 이름도 바로잡아요.
+- **사진:** 창 맞춤, 원본 크기, 폭 맞춤, 확대, 회전, 슬라이드쇼. 움직이는 GIF·WebP도 재생해요. 정보 칸에서 카메라, 렌즈, 노출, 찍은 날짜, 위치 좌표를 볼 수 있어요.
+- **만화:** ZIP·CBZ를 풀지 않고 열어요. 두 쪽 보기, 오른쪽부터 읽기, 세로로 이어 보는 웹툰 보기가 있어요.
+  다시 열면 읽던 쪽부터 보여 주고, `]`를 누르면 같은 폴더의 다음 만화를 열어요. ZIP 안의 깨진 한글 이름도 바로잡아요.
 - **아래 막대와 썸네일:** `B`로 아래 막대를, `T`로 썸네일을 켜고 꺼요. 막대를 꺼 두면 마우스를 창 아래 끝에 댈 때만 잠깐 나와요.
 - **사진 정리:** `C`로 폴더에 복사하고 `Delete`로 휴지통으로 옮겨요.
 
-움직이는 GIF, HEIC, RAW, RAR, 7z는 아직 지원하지 않아요.
+HEIC, RAW, RAR, 7z는 아직 지원하지 않아요.
 
 하루 한 번 GitHub에서 새 버전을 확인하고, 설치하기 전에 물어봐요. 메뉴 › 설정에서 끌 수 있어요.
 

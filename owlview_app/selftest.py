@@ -49,6 +49,10 @@ def run() -> int:
             b = io.BytesIO()
             im.save(b, fmt, **({"sizes": [(32, 32)]} if fmt == "ICO" else {}))
             assert not decode(b.getvalue(), QSize(32, 32)).image.isNull(), fmt
+        for fmt in ("GIF", "WEBP"):
+            b = io.BytesIO()
+            im.save(b, fmt, save_all=True, append_images=[Image.new("RGB", (64, 40))], duration=50)
+            assert decode(b.getvalue()).animated, f"animated {fmt}"
         svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><rect width="20" height="10"/></svg>'
         assert decode(svg).full == QSize(20, 10), "SVG"
 

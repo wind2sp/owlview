@@ -1,6 +1,6 @@
 {
  "app.name": "Owlview",
- "empty": "将图片或漫画拖放到此处",
+ "empty": "将图片或文件夹拖放到此处",
  "open": "打开",
  "open_folder": "打开文件夹",
  "prev": "上一张",
@@ -89,5 +89,12 @@
  "upd.verifying": "正在检查下载的文件…",
  "upd.fail": "更新失败。请从下载页面获取新版本。（错误：{err}）",
  "upd.readonly": "没有写入此文件夹的权限，无法更新。请从下载页面获取新版本。\n{path}",
- "upd.open_page": "打开下载页面"
+ "upd.open_page": "打开下载页面",
+ "prev_comic": "上一部漫画",
+ "next_comic": "下一部漫画",
+ "reveal": "在文件资源管理器中显示",
+ "resumed": "已从上次读到的第 {n} 页打开。按 Home 键回到第一页。",
+ "comic_end": "已是最后一页。按 ] 键打开下一部漫画。",
+ "last_comic": "这是此文件夹中的最后一部漫画。",
+ "first_comic": "这是此文件夹中的第一部漫画。"
 }

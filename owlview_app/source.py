@@ -96,6 +96,19 @@ class ZipSource:
         self._zip.close()
 
 
+def next_archive(path: str | Path, d: int) -> Path | None:
+    """같은 폴더에서 이름순으로 다음(d=1)·이전(d=-1) 압축 파일."""
+    p = Path(path)
+    try:
+        with os.scandir(p.parent) as it:
+            found = {e.name for e in it if is_archive(e.name) and not names.is_junk(e.name) and e.is_file()}
+    except OSError:
+        return None
+    order = sorted(found | {p.name}, key=natural_key)
+    k = order.index(p.name) + d
+    return p.parent / order[k] if 0 <= k < len(order) else None
+
+
 def open_source(path: str | Path):
     """파일·폴더·압축 파일을 연다. (묶음, 처음 보여 줄 번호)."""
     p = Path(path)

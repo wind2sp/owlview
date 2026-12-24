@@ -1,6 +1,6 @@
 {
  "app.name": "Owlview",
- "empty": "Drop pictures or comics here",
+ "empty": "Drop pictures or a folder here",
  "open": "Open",
  "open_folder": "Open folder",
  "prev": "Previous",
@@ -89,5 +89,12 @@
  "upd.verifying": "Checking the downloaded files…",
  "upd.fail": "The update failed. Get the new version from the download page. (Error: {err})",
  "upd.readonly": "Owlview can't write to this folder, so it can't update itself. Get the new version from the download page.\n{path}",
- "upd.open_page": "Open download page"
+ "upd.open_page": "Open download page",
+ "prev_comic": "Previous comic",
+ "next_comic": "Next comic",
+ "reveal": "Show in File Explorer",
+ "resumed": "Opened at page {n}, where you left off. Press Home for the first page.",
+ "comic_end": "This is the last page. Press ] to open the next comic.",
+ "last_comic": "This is the last comic in the folder.",
+ "first_comic": "This is the first comic in the folder."
 }

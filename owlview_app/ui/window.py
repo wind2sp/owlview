@@ -1,23 +1,26 @@
 """주 창 — 그림 영역, 썸네일 띠, 켜고 끄는 아래 막대."""
 from __future__ import annotations
 
+import hashlib
+import os
 import shutil
+import subprocess
 import threading
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import QEvent, QFile, QPoint, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QActionGroup, QColor, QCursor, QGuiApplication, QKeySequence
+from PySide6.QtCore import QBuffer, QByteArray, QEvent, QFile, QIODevice, QPoint, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QAction, QActionGroup, QColor, QCursor, QGuiApplication, QKeySequence, QMovie
 from PySide6.QtWidgets import QApplication, QFileDialog, QLabel, QMenu, QPushButton, QWidget
 
 from .. import i18n, shell, store
 from ..common import Config, human_size, long_path
-from ..decode import decode, full_size
+from ..decode import Picture, decode, full_size
 from ..i18n import tr
 from ..info import read_exif
 from ..loader import Loader
 from ..names import unique_path
-from ..source import ARCHIVE_SUFFIXES, IMAGE_SUFFIXES, SourceError, open_source
+from ..source import ARCHIVE_SUFFIXES, IMAGE_SUFFIXES, SourceError, next_archive, open_source
 from ..spreads import pair_pages, screen_order
 from . import theme as T
 from .bar import Bar
@@ -28,6 +31,8 @@ from .strip import Strip
 from .webtoon import PAGE_W, Webtoon
 
 SLIDE_MS = 4000
+HIDE_MS = 2000              # 전체 화면에서 마우스를 이만큼 두면 화살표를 숨긴다
+MAX_PLACES = 300            # 읽던 쪽을 기억하는 만화 수
 PEEK = 6                    # 창 아래 끝에서 이만큼 안에 마우스가 오면 막대를 잠깐 보인다
 
 
@@ -50,6 +55,9 @@ class Window(QWidget):
         self._peek = False
         self._was_max = False
         self.app = None
+        self._movie: QMovie | None = None
+        self._movie_data = None
+        self._mouse_at = QPoint()
 
         self.setMinimumSize(420, 300)
         self.resize(*(cfg["size"] if len(cfg["size"]) == 2 else (1280, 800)))
@@ -91,7 +99,12 @@ class Window(QWidget):
         self._resized = QTimer(self, singleShot=True, interval=120)
         self._resized.timeout.connect(self._reload)
 
+        self._still = QTimer(self, singleShot=True, interval=HIDE_MS)
+        self._still.timeout.connect(self._hide_cursor)
+
         self.canvas.turn.connect(self.step)
+        self.canvas.double.connect(self.toggle_full)
+        self.web.double.connect(self.toggle_full)
         self.canvas.zoomed.connect(lambda _: self._sync_zoom())
         self.canvas.need_full.connect(self._want_full)
         self.strip.picked.connect(self.go)
@@ -117,6 +130,8 @@ class Window(QWidget):
             "next": (lambda: self.step(1), [Qt.Key.Key_PageDown, Qt.Key.Key_Space]),
             "first": (lambda: self.go(0), [Qt.Key.Key_Home]),
             "last": (lambda: self.go(self.count - 1), [Qt.Key.Key_End]),
+            "next_comic": (lambda: self.open_next_comic(1), ["]"]),
+            "prev_comic": (lambda: self.open_next_comic(-1), ["["]),
             "fit": (lambda: self.set_mode("fit"), ["1"]),
             "actual": (lambda: self.set_mode("actual"), ["2"]),
             "width": (lambda: self.set_mode("width"), ["3"]),
@@ -134,6 +149,7 @@ class Window(QWidget):
             "copy": (self.copy_image, ["Ctrl+C"]),
             "copy_to": (self.copy_to, ["C"]),
             "trash": (self.trash, ["Delete"]),
+            "reveal": (self.reveal, ["Ctrl+E"]),
             "full": (self.toggle_full, ["F11", "F"]),
             "menu": (self.show_menu, []),
             "auto_update": (lambda: self.toggle("update_check"), []),
@@ -178,8 +194,8 @@ class Window(QWidget):
         esc.triggered.connect(lambda: self.toggle_full() if self.isFullScreen() else None)
         self.addAction(esc)
         self.menu = QMenu(self)
-        for name in ("open", "open_folder", None, "fit", "actual", "width", "rotate", None, "one", "two", "webtoon", "rtl", None,
-                     "bar", "thumbs", "info", None, "slideshow", "full", None, "copy", "copy_to", "trash", None, "settings", "update", "about", None, "quit"):
+        for name in ("open", "open_folder", "prev_comic", "next_comic", None, "fit", "actual", "width", "rotate", None, "one", "two", "webtoon", "rtl", None,
+                     "bar", "thumbs", "info", None, "slideshow", "full", None, "copy", "copy_to", "reveal", "trash", None, "settings", "update", "about", None, "quit"):
             if name == "settings":
                 self.menu.addMenu(self._settings_menu())
             else:
@@ -261,6 +277,9 @@ class Window(QWidget):
             self.tell(tr("no_pictures"))
             return False
         self._close_source()
+        self._save_page()                       # 같은 만화를 다시 열 때도 지금 쪽에서
+        resumed = self._saved_page(source) if source.is_archive else 0
+        index = resumed or index
         self.source = source
         self.sizes, self._measuring = [QSize()] * len(source.names), False
         self._exif_of = (-1, {})
@@ -275,9 +294,46 @@ class Window(QWidget):
         self._place()                           # 띠가 나타나 줄어든 크기로 읽도록 자리부터 잡는다
         self._turned()
         self._enter_webtoon()
+        if resumed:
+            self.tell(tr("resumed", n=self.index + 1))
         return True
 
+    # ---- 만화의 읽던 쪽과 앞뒤 파일
+    @staticmethod
+    def _place_key(source) -> str:
+        return hashlib.sha1(os.path.normcase(os.path.abspath(source.path)).encode("utf-8", "replace")).hexdigest()[:16]
+
+    def _saved_page(self, source) -> int:
+        n = self.cfg["comic_pages"].get(self._place_key(source), 0)
+        return n if type(n) is int and 0 < n < len(source.names) else 0
+
+    def _save_page(self):
+        """첫 쪽이거나 끝까지 읽었으면 지워서 다음에는 처음부터 연다."""
+        if not self.comic:
+            return
+        places, key = self.cfg["comic_pages"], self._place_key(self.source)
+        places.pop(key, None)
+        if self.index and self.count - 1 not in self.pages:
+            places[key] = self.index
+            while len(places) > MAX_PLACES:
+                del places[next(iter(places))]
+
+    def open_next_comic(self, d: int):
+        if not self.comic:
+            return
+        path = next_archive(self.source.path, d)
+        if not path:
+            self.tell(tr("last_comic" if d > 0 else "first_comic"))
+        elif self.open_path(path) and self.note.isHidden():
+            self.tell(path.name)
+
+    def _at_last_page(self):
+        if self.comic and next_archive(self.source.path, 1):
+            self.tell(tr("comic_end"))
+
     def _close_source(self):
+        self._save_page()
+        self._stop_movie()
         self._slide.stop()
         self.strip.stop()
         self.web.stop()
@@ -345,6 +401,8 @@ class Window(QWidget):
 
     def step(self, d: int):
         if self.webtoon:
+            if d > 0 and self.web.at_end():
+                self._at_last_page()
             self.web.page(d)
         elif self.count:
             k = self._spread_of[self.index] + d
@@ -352,6 +410,8 @@ class Window(QWidget):
                 self.direction = d
                 self.index = self.spreads[k][0]
                 self._turned()
+            elif d > 0:
+                self._at_last_page()
 
     def go(self, i: int):
         if self.webtoon and 0 <= i < self.count:
@@ -368,6 +428,7 @@ class Window(QWidget):
         return self.canvas.view().toSize().expandedTo(QSize(64, 64))
 
     def _turned(self):
+        self._stop_movie()
         self._full = False
         self._shown = None
         self._reload()
@@ -405,12 +466,44 @@ class Window(QWidget):
             order = [pics[i] for i in screen_order(pages, self.rtl) if pics[i]]
             self.canvas.message = "" if order else self.errors[pages[0]]
             self.canvas.detail = tr("bad_sub") if self.canvas.message == tr("bad_picture") else ""
+            if self._movie and same:            # 재생하던 그림은 그 장면에서 크기만 바꾼다
+                self._movie.setScaledSize(order[0].image.size())
+                order = [Picture(self._movie.currentImage(), order[0].full, True)]
             self.canvas.show_pictures(order, keep_view=same)
+            if not self._movie and len(order) == 1 and order[0].animated:
+                self._play(order[0])
             self._sync_title()
             self._sync_info()
             if not order:
                 self._sync()                    # 못 쓰는 도구를 끈다
             return
+
+    def _play(self, pic: Picture):
+        """움직이는 그림. 첫 장은 이미 보였고, 이어지는 장면만 바꿔 끼운다."""
+        try:
+            data = self.source.read(self.pages[0])
+        except SourceError:
+            return
+        buf = QBuffer(self)
+        buf.setData(QByteArray(data))
+        buf.open(QIODevice.OpenModeFlag.ReadOnly)
+        self._movie_data = buf
+        self._movie = movie = QMovie(buf, QByteArray(), self)
+        movie.setScaledSize(pic.image.size())
+
+        def frame(_):
+            image = movie.currentImage()
+            if movie is self._movie and not image.isNull():
+                self.canvas.set_frame(Picture(image, pic.full, True))
+        movie.frameChanged.connect(frame)
+        movie.start()
+
+    def _stop_movie(self):
+        if self._movie:
+            self._movie.stop()
+            self._movie.deleteLater()
+            self._movie_data.deleteLater()
+        self._movie = self._movie_data = None
 
     def _on_decoded(self, source, i, result):
         if source is not self.source:
@@ -546,6 +639,7 @@ class Window(QWidget):
             self._was_max = self.isMaximized()
             self.showFullScreen()
         self._peek = False
+        self._show_cursor()
         self._place()
         self._sync()
 
@@ -596,6 +690,13 @@ class Window(QWidget):
             self.tell(tr("copy_failed", why=self._why(ex)))
         else:
             self.tell(tr("copied_to", name=folder.name or str(folder)))
+
+    def reveal(self):
+        """탐색기를 열고 지금 파일을 골라 둔다. 압축 파일 속 그림이면 그 압축 파일."""
+        if self.count:
+            path = self._current_file() or self.source.path
+            explorer = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "explorer.exe")
+            subprocess.Popen(f'"{explorer}" /select,"{os.path.abspath(path)}"')
 
     def trash(self):
         path = self._current_file()
@@ -705,6 +806,9 @@ class Window(QWidget):
             self.actions_[name].setChecked(on)
             if name in self.bar.b and name != "full":
                 self.bar.b[name].set_on(on)
+        for name in ("prev_comic", "next_comic"):
+            self.actions_[name].setVisible(self.comic)
+        self.actions_["reveal"].setEnabled(n > 0)
         full = self.isFullScreen()
         self.bar.b["full"].set_icon("exit_full" if full else "full")
         self.bar.b["full"].set_tip(f"{tr('exit_full')} (Esc)" if full else self._tip("full"))
@@ -758,7 +862,22 @@ class Window(QWidget):
         if e.type() == QEvent.Type.MouseMove and isinstance(obj, QWidget) and obj.window() is self:
             p = self.mapFromGlobal(e.globalPosition().toPoint())
             self._peek_at(p.y(), self.rect().contains(p))
+            if p != self._mouse_at:
+                self._mouse_at = p
+                self._show_cursor()
         return False
+
+    def _show_cursor(self):
+        for w in (self.canvas, self.web):
+            if w.cursor().shape() == Qt.CursorShape.BlankCursor:
+                w.unsetCursor()
+        if self.isFullScreen():
+            self._still.start()
+
+    def _hide_cursor(self):
+        if self.isFullScreen() and not self._peek and not self.menu.isVisible() and self.count:
+            for w in (self.canvas, self.web):
+                w.setCursor(Qt.CursorShape.BlankCursor)
 
     def leaveEvent(self, _):
         self._peek_at(-1, False)
@@ -795,7 +914,7 @@ class Window(QWidget):
             self.cfg["maximized"] = self.isMaximized()
             if not self.isMaximized():
                 self.cfg["size"] = [self.width(), self.height()]
-        self.cfg.save()
         QApplication.instance().removeEventFilter(self)
         self._close_source()
+        self.cfg.save()
         e.accept()

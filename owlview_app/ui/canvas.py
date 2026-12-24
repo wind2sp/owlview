@@ -14,6 +14,7 @@ class Canvas(QWidget):
     """좌표는 모두 화면 장치 픽셀로 셈해 원본 100%가 어느 배율에서도 화소 하나에 맞는다."""
     zoomed = Signal(float)          # 배율이 바뀜
     turn = Signal(int)              # 휠로 넘기기: +1 다음, -1 이전
+    double = Signal()               # 두 번 누름
     need_full = Signal()            # 지금 읽은 크기보다 크게 보여야 함
 
     def __init__(self, background: QColor, parent=None):
@@ -66,6 +67,11 @@ class Canvas(QWidget):
                 self.mode = FIT
             self._apply_mode()
         self._changed()
+
+    def set_frame(self, picture):
+        """움직이는 그림의 다음 장. 배율과 위치는 그대로다."""
+        self.pictures = [picture]
+        self.update()
 
     def set_mode(self, mode: str):
         self.mode = mode
@@ -159,6 +165,10 @@ class Canvas(QWidget):
         if e.button() == Qt.MouseButton.LeftButton and self.pannable():
             self._drag = e.position()
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
+
+    def mouseDoubleClickEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton and self.pictures:
+            self.double.emit()
 
     def mouseMoveEvent(self, e):
         if self._drag is not None:

@@ -17,6 +17,7 @@ TALL = 1 << 20                  # 높이 제한 없이 너비에만 맞춰 읽�
 class Webtoon(QWidget):
     page_changed = Signal(int)
     zoomed = Signal(float)
+    double = Signal()
     _ready = Signal(object, int, object)
 
     def __init__(self, background: QColor, blank: QColor, parent=None):
@@ -174,6 +175,10 @@ class Webtoon(QWidget):
         if e.button() == Qt.MouseButton.LeftButton:
             self._drag = e.position()
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
+
+    def mouseDoubleClickEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton:
+            self.double.emit()
 
     def mouseMoveEvent(self, e):
         if self._drag is not None:

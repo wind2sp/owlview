@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "short": "EN",
+  "label": "English"
+ },
+ "common": {
+  "brand": "Owlview",
+  "skip": "Skip to content",
+  "navAria": "Main menu",
+  "langAria": "Choose language",
+  "ogImageAlt": "A photo open in Owlview",
+  "nav": {
+   "photos": "Photos",
+   "comics": "Comics",
+   "keys": "Keys",
+   "formats": "Formats",
+   "faq": "FAQ",
+   "download": "Download"
+  },
+  "footer": {
+   "tagline": "A free, open-source image viewer for photos and ZIP/CBZ comics",
+   "exploreH": "Explore",
+   "projectH": "Project",
+   "repoOff": "Source code",
+   "repoOn": "Source code on GitHub",
+   "issuesOff": "Feedback",
+   "issuesOn": "Feedback and bug reports",
+   "licenseOff": "GPL-3.0-or-later",
+   "licenseOn": "License (GPL-3.0-or-later)",
+   "privacyLink": "Privacy policy",
+   "licenseH": "License",
+   "license": "Owlview is free software under the GNU GPL, version 3 or later.",
+   "tmH": "Trademarks",
+   "tm": "Windows is a trademark of Microsoft Corporation. Owlview is not affiliated with Microsoft.",
+   "privacyH": "Privacy",
+   "privacy": "Owlview sends no pictures, file names or usage data."
+  }
+ },
+ "index": {
+  "title": "Owlview | A free image viewer for photos and comics",
+  "description": "A free image viewer for Windows that opens photos and ZIP/CBZ comics. No ads, and free to use at work.",
+  "h1": "A free image viewer<br>for photos and comics",
+  "lead": "Owlview reads pictures at window size and loads the ones before and after while you look at the current one. No ads, and free to use at work.",
+  "ctaDownload": "Download",
+  "ctaGithub": "View on GitHub",
+  "metaVersion": "Version",
+  "metaRest": "Windows 10 and 11, 64-bit",
+  "shotAlt": "A landscape photo in Owlview, with thumbnails and the bottom bar",
+  "photos": {
+   "h2": "Photos",
+   "p": "Move through the photos in a folder with the mouse wheel or arrow keys.",
+   "alt": "The info panel showing camera, lens and exposure",
+   "items": [
+    "<b>Shooting info</b>Camera, lens, exposure, date and location coordinates in a side panel.",
+    "<b>Sorting</b>Copy the current photo to another folder or move it to the Recycle Bin.",
+    "<b>Animations</b>Plays animated GIF and WebP files in one-page view.",
+    "<b>A bar you can turn off</b>Hide the bottom bar and the thumbnails separately to give the picture more room."
+   ]
+  },
+  "comics": {
+   "h2": "Comics",
+   "p": "Opens ZIP and CBZ files without extracting them. Owlview remembers the page layout for photos and comics separately.",
+   "alt1": "A comic shown two pages at a time",
+   "cap1": "Two pages, right to left",
+   "alt2": "A comic shown as one long strip",
+   "cap2": "Webtoon view, one long strip",
+   "items": [
+    "<b>Opens where you stopped</b>A comic you reopen starts at that page. A finished comic opens at the first page.",
+    "<b>Next comic</b>Press ] to open the next comic in the folder.",
+    "<b>Korean file names</b>Repairs garbled Korean names inside ZIP files, so pages stay in order.",
+    "<b>Page preview</b>Point at the position bar to see a small picture of that page."
+   ]
+  },
+  "keys": {
+   "h2": "Keyboard shortcuts",
+   "p": "Most of these are also listed in the menu.",
+   "rows": "<tr><th><kbd>←</kbd> <kbd>→</kbd></th><td>Previous, next picture</td></tr><tr><th><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></th><td>Fit, actual size, fit width</td></tr><tr><th><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></th><td>One page, two pages, webtoon</td></tr><tr><th><kbd>J</kbd></th><td>Right to left</td></tr><tr><th><kbd>B</kbd> <kbd>T</kbd></th><td>Bottom bar, thumbnails on or off</td></tr><tr><th><kbd>I</kbd></th><td>Info panel</td></tr><tr><th><kbd>F11</kbd></th><td>Full screen</td></tr><tr><th><kbd>S</kbd></th><td>Slideshow</td></tr><tr><th><kbd>[</kbd> <kbd>]</kbd></th><td>Previous, next comic</td></tr><tr><th><kbd>C</kbd></th><td>Copy to folder</td></tr>"
+  },
+  "formats": {
+   "h2": "Formats",
+   "pic": "Pictures",
+   "comic": "Comics",
+   "no": "Not supported yet",
+   "note": "PSD files are shown as a flattened image. Password-protected archives cannot be opened yet."
+  },
+  "faq": {
+   "h2": "Frequently asked questions",
+   "items": [
+    {
+     "q": "Is it free at work too?",
+     "a": "Yes. Owlview is open source under GPL-3.0-or-later, free for personal and business use. There is no paid version."
+    },
+    {
+     "q": "Does installing it change my default photo app?",
+     "a": "No. To make Owlview the default, choose Menu › Settings › Set as default app and pick Owlview in the Windows settings page that opens."
+    },
+    {
+     "q": "Windows shows “Windows protected your PC”.",
+     "a": "This appears because the files are not code-signed yet. Check the file against the SHA-256 value on the download page, then choose <b>More info › Run anyway</b>."
+    },
+    {
+     "q": "Does it send my pictures or usage data?",
+     "a": "No. It goes online only to check for and download new versions. You can turn off the automatic check in Settings."
+    },
+    {
+     "q": "Can it open iPhone photos (HEIC) or RAR comics?",
+     "a": "Not yet. A RAR or 7z comic can be viewed after you repack it as a ZIP file."
+    }
+   ]
+  },
+  "last": {
+   "h2": "Get Owlview",
+   "p": "You can install it without administrator rights. There is also a zip that runs without installing."
+  }
+ },
+ "dl": {
+  "title": "Download Owlview",
+  "description": "Download the Owlview installer or portable zip for Windows. Free, no administrator rights needed.",
+  "h1": "Download Owlview",
+  "version": "Version",
+  "releasePending": "see GitHub",
+  "license": "Free, GPL-3.0-or-later",
+  "recommended": "Recommended",
+  "setupH": "Installer",
+  "setupD": "Installs for your account only and adds a Start menu entry. No administrator rights needed.",
+  "setupGet": "Download installer",
+  "zipH": "Portable zip",
+  "zipD": "Extract it and run Owlview.exe.",
+  "zipGet": "Download zip",
+  "hashPending": "Shown at release",
+  "copy": "Copy",
+  "copied": "Copied",
+  "soon": "Not available here right now",
+  "notice": "The download details could not be loaded. Please use the <a href=\"https://github.com/wind2sp/owlview/releases/latest\">GitHub releases page</a>.",
+  "viewRelease": "See what changed on GitHub",
+  "first": {
+   "h": "First install",
+   "steps": [
+    "Download and run the installer.",
+    "If “Windows protected your PC” appears, choose <b>More info › Run anyway</b>.",
+    "Choose <b>Install</b>."
+   ]
+  },
+  "def": {
+   "h": "Make it the default app",
+   "p": "Menu › Settings › Set as default app opens Windows Settings. Pick Owlview there."
+  },
+  "auto": {
+   "h": "Updates",
+   "p": "Owlview checks for a new version once a day, shows what changed and asks before installing. You can turn this off in Settings."
+  },
+  "req": {
+   "h": "Requirements",
+   "items": [
+    "Windows 10 or 11, 64-bit",
+    "About 100 MB of free space"
+   ]
+  },
+  "hash": {
+   "h": "Check the file",
+   "p": "Run <code>Get-FileHash filename</code> in PowerShell and compare it with the SHA-256 value above."
+  },
+  "remove": {
+   "h": "Uninstall",
+   "p": "Remove Owlview in Windows Settings › Apps. Your photos and comics are not touched."
+  }
+ }
+}

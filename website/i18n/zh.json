@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "htmlLang": "zh-Hans",
+  "ogLocale": "zh_CN",
+  "short": "ZH",
+  "label": "简体中文"
+ },
+ "common": {
+  "brand": "Owlview",
+  "skip": "跳到正文",
+  "navAria": "主菜单",
+  "langAria": "选择语言",
+  "ogImageAlt": "用 Owlview 查看照片的画面",
+  "nav": {
+   "photos": "照片",
+   "comics": "漫画",
+   "keys": "快捷键",
+   "formats": "支持的格式",
+   "faq": "常见问题",
+   "download": "下载"
+  },
+  "footer": {
+   "tagline": "查看照片和 ZIP/CBZ 漫画的免费开源图片查看器",
+   "exploreH": "浏览",
+   "projectH": "项目",
+   "repoOff": "源代码",
+   "repoOn": "GitHub 源代码",
+   "issuesOff": "反馈",
+   "issuesOn": "反馈与错误报告",
+   "licenseOff": "GPL-3.0-or-later",
+   "licenseOn": "许可证 (GPL-3.0-or-later)",
+   "privacyLink": "隐私政策",
+   "licenseH": "许可证",
+   "license": "Owlview 是以 GNU GPL 3.0 或更高版本发布的自由软件。",
+   "tmH": "商标",
+   "tm": "Windows 是 Microsoft Corporation 的商标。Owlview 与 Microsoft 没有关联。",
+   "privacyH": "隐私",
+   "privacy": "不会发送图片、文件名或使用数据。"
+  }
+ },
+ "index": {
+  "title": "Owlview | 查看照片和漫画的免费图片查看器",
+  "description": "用于查看照片和 ZIP/CBZ 漫画的 Windows 免费图片查看器。无广告，在公司也可免费使用。",
+  "h1": "查看照片和漫画的<br>免费图片查看器",
+  "lead": "将图片缩小到窗口大小后读取，并在查看时预先读取前后的图片。无广告，在公司也可免费使用。",
+  "ctaDownload": "下载",
+  "ctaGithub": "在 GitHub 上查看",
+  "metaVersion": "版本",
+  "metaRest": "Windows 10、11，64 位",
+  "shotAlt": "用 Owlview 查看风景照片，下方是缩略图和底部栏",
+  "photos": {
+   "h2": "照片",
+   "p": "用鼠标滚轮或方向键切换文件夹中的照片。",
+   "alt": "右侧信息栏显示相机、镜头和曝光",
+   "items": [
+    "<b>拍摄信息</b>在右侧显示相机、镜头、曝光、拍摄日期和位置坐标。",
+    "<b>整理照片</b>将当前照片复制到其他文件夹，或移到回收站。",
+    "<b>动画</b>单页显示时播放 GIF 和 WebP 动画。",
+    "<b>可关闭的底部栏</b>底部栏和缩略图可分别关闭，让图片显示得更大。"
+   ]
+  },
+  "comics": {
+   "h2": "漫画",
+   "p": "无需解压即可打开 ZIP 和 CBZ 文件。照片和漫画的查看方式会分别记住。",
+   "alt1": "双页显示漫画的画面",
+   "cap1": "双页显示，从右到左阅读",
+   "alt2": "漫画连成长条显示的画面",
+   "cap2": "上下连续阅读的条漫模式",
+   "items": [
+    "<b>从上次读到的页打开</b>再次打开时显示上次读到的页，已读完的漫画从第一页打开。",
+    "<b>下一部漫画</b>按 ] 键打开同一文件夹中的下一部漫画。",
+    "<b>韩文文件名</b>修复 ZIP 中显示为乱码的韩文文件名，按顺序显示。",
+    "<b>页面预览</b>将鼠标移到位置条上，会显示该页的小图。"
+   ]
+  },
+  "keys": {
+   "h2": "快捷键",
+   "p": "大部分快捷键也列在菜单中。",
+   "rows": "<tr><th><kbd>←</kbd> <kbd>→</kbd></th><td>上一张、下一张图片</td></tr><tr><th><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></th><td>适应窗口、原始大小、适应宽度</td></tr><tr><th><kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></th><td>单页、双页、条漫</td></tr><tr><th><kbd>J</kbd></th><td>从右到左阅读</td></tr><tr><th><kbd>B</kbd> <kbd>T</kbd></th><td>打开或关闭底部栏、缩略图</td></tr><tr><th><kbd>I</kbd></th><td>信息栏</td></tr><tr><th><kbd>F11</kbd></th><td>全屏</td></tr><tr><th><kbd>S</kbd></th><td>幻灯片放映</td></tr><tr><th><kbd>[</kbd> <kbd>]</kbd></th><td>上一部、下一部漫画</td></tr><tr><th><kbd>C</kbd></th><td>复制到文件夹</td></tr>"
+  },
+  "formats": {
+   "h2": "支持的格式",
+   "pic": "图片",
+   "comic": "漫画",
+   "no": "暂不支持",
+   "note": "PSD 显示为合并图层后的图像。暂时无法打开有密码的压缩文件。"
+  },
+  "faq": {
+   "h2": "常见问题",
+   "items": [
+    {
+     "q": "在公司使用也免费吗？",
+     "a": "是的。Owlview 以 GPL-3.0-or-later 开源，个人和公司都可免费使用，没有付费版。"
+    },
+    {
+     "q": "安装后会更改默认的照片应用吗？",
+     "a": "不会。要设为默认应用，请选择菜单 › 设置 › 设为默认应用，然后在打开的 Windows 设置中选择 Owlview。"
+    },
+    {
+     "q": "首次运行时显示“Windows 已保护你的电脑”。",
+     "a": "这是因为文件还没有代码签名。请先用下载页面上的 SHA-256 值核对文件，再选择<b>更多信息 › 仍要运行</b>。"
+    },
+    {
+     "q": "会发送图片或使用数据吗？",
+     "a": "不会。仅在检查和下载新版本时联网，可在设置中关闭自动检查。"
+    },
+    {
+     "q": "能打开 iPhone 照片 (HEIC) 或 RAR 漫画吗？",
+     "a": "暂时不能。RAR、7z 漫画重新压缩为 ZIP 后即可查看。"
+    }
+   ]
+  },
+  "last": {
+   "h2": "获取 Owlview",
+   "p": "安装无需管理员权限，另有免安装的 zip 版本。"
+  }
+ },
+ "dl": {
+  "title": "下载 Owlview",
+  "description": "下载 Owlview 的 Windows 安装程序或便携版 zip。免费，无需管理员权限。",
+  "h1": "下载 Owlview",
+  "version": "版本",
+  "releasePending": "请在 GitHub 上查看",
+  "license": "免费，GPL-3.0-or-later",
+  "recommended": "推荐",
+  "setupH": "安装程序",
+  "setupD": "仅为当前用户安装，并添加到开始菜单。无需管理员权限。",
+  "setupGet": "下载安装程序",
+  "zipH": "便携版 zip",
+  "zipD": "解压后运行 Owlview.exe。",
+  "zipGet": "下载 zip",
+  "hashPending": "发布时显示",
+  "copy": "复制",
+  "copied": "已复制",
+  "soon": "暂时无法在此下载",
+  "notice": "无法加载下载信息，请从 <a href=\"https://github.com/wind2sp/owlview/releases/latest\">GitHub 发布页面</a>下载。",
+  "viewRelease": "在 GitHub 上查看更新内容",
+  "first": {
+   "h": "首次安装",
+   "steps": [
+    "下载并运行安装程序。",
+    "如果出现“Windows 已保护你的电脑”，请选择<b>更多信息 › 仍要运行</b>。",
+    "选择<b>安装</b>。"
+   ]
+  },
+  "def": {
+   "h": "设为默认应用",
+   "p": "选择菜单 › 设置 › 设为默认应用，会打开 Windows 设置，在其中选择 Owlview。"
+  },
+  "auto": {
+   "h": "更新",
+   "p": "每天检查一次新版本，显示更新内容，并在安装前询问。可在设置中关闭。"
+  },
+  "req": {
+   "h": "系统要求",
+   "items": [
+    "Windows 10 或 11，64 位",
+    "约 100 MB 可用空间"
+   ]
+  },
+  "hash": {
+   "h": "核对文件",
+   "p": "在 PowerShell 中运行 <code>Get-FileHash 文件名</code>，与上面的 SHA-256 值比较。"
+  },
+  "remove": {
+   "h": "卸载",
+   "p": "在 Windows 设置 › 应用中卸载 Owlview。照片和漫画文件不受影响。"
+  }
+ }
+}

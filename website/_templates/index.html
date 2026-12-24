@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- 이 파일은 build-i18n.mjs가 _templates/index.html + i18n/{{_lang}}.json으로 만든 결과입니다. 직접 고치지 말고 템플릿·번역을 고친 뒤 다시 생성하세요. -->
+<html lang="{{_htmlLang}}" data-lang="{{_lang}}" data-root="{{_root}}" data-page="index" data-public="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{index.title|a}}</title>
+<meta name="description" content="{{index.description|a}}">
+<meta property="og:title" content="{{index.title|a}}">
+<meta property="og:description" content="{{index.description|a}}">
+{{> head}}
+</head>
+<body>
+{{> header}}
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <div>
+          <h1>{{index.h1}}</h1>
+          <p class="lead">{{index.lead}}</p>
+        </div>
+        <div class="hero-get">
+          <div class="cta">
+            <a class="btn primary" href="download.html">{{index.ctaDownload}}</a>
+            <a class="btn" data-href="repoUrl" href="https://github.com/wind2sp/owlview" rel="noopener">{{index.ctaGithub}}</a>
+          </div>
+          <p class="meta">{{index.metaVersion}} <span data-cfg="version">0.1.1</span> · {{index.metaRest}}</p>
+        </div>
+      </div>
+      <figure class="shot"><img src="{{_root}}assets/img/photo-{{_lang}}.webp" alt="{{index.shotAlt|a}}" width="1475" height="938"></figure>
+    </div>
+  </section>
+
+  <section class="band" id="photos">
+    <div class="wrap split">
+      <div>
+        <h2>{{index.photos.h2}}</h2>
+        <p class="sec-lead">{{index.photos.p}}</p>
+        <ul class="rows">{{index.photos.items}}</ul>
+      </div>
+      <figure class="shot"><img src="{{_root}}assets/img/info-{{_lang}}.webp" alt="{{index.photos.alt|a}}" width="1475" height="938" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="comics">
+    <div class="wrap">
+      <h2>{{index.comics.h2}}</h2>
+      <p class="sec-lead">{{index.comics.p}}</p>
+      <div class="pair">
+        <figure><div class="shot"><img src="{{_root}}assets/img/comic-{{_lang}}.webp" alt="{{index.comics.alt1|a}}" width="1475" height="938" loading="lazy"></div><figcaption>{{index.comics.cap1}}</figcaption></figure>
+        <figure><div class="shot"><img src="{{_root}}assets/img/webtoon-{{_lang}}.webp" alt="{{index.comics.alt2|a}}" width="1475" height="938" loading="lazy"></div><figcaption>{{index.comics.cap2}}</figcaption></figure>
+      </div>
+      <ul class="rows two">{{index.comics.items}}</ul>
+    </div>
+  </section>
+
+  <section class="band" id="keys">
+    <div class="wrap split top">
+      <div>
+        <h2>{{index.keys.h2}}</h2>
+        <p class="sec-lead">{{index.keys.p}}</p>
+      </div>
+      <table class="keys"><tbody>{{index.keys.rows}}</tbody></table>
+    </div>
+  </section>
+
+  <section id="formats">
+    <div class="wrap">
+      <h2>{{index.formats.h2}}</h2>
+      <dl class="formats">
+        <div><dt>{{index.formats.pic}}</dt><dd translate="no">JPG · PNG · GIF · WebP · BMP · TIFF · SVG · ICO · TGA · AVIF · PSD · JPEG 2000 · DDS</dd></div>
+        <div><dt>{{index.formats.comic}}</dt><dd translate="no">ZIP · CBZ</dd></div>
+        <div><dt>{{index.formats.no}}</dt><dd translate="no">HEIC · RAW · RAR · 7z</dd></div>
+      </dl>
+      <p class="note">{{index.formats.note}}</p>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap narrow">
+      <h2>{{index.faq.h2}}</h2>
+      <div class="faq">
+{{_faq}}
+      </div>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap narrow">
+      <h2>{{index.last.h2}}</h2>
+      <p class="sec-lead">{{index.last.p}}</p>
+      <a class="btn primary" href="download.html">{{index.ctaDownload}}</a>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+</body>
+</html>

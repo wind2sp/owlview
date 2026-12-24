@@ -1,0 +1,22 @@
+{
+  "version": "0.1.1",
+  "releaseDate": "2026-12-24",
+  "public": true,
+  "repoUrl": "https://github.com/wind2sp/owlview",
+  "releaseUrl": "https://github.com/wind2sp/owlview/releases/latest",
+  "copyright": "© 2026 NINEROW partners Co., Ltd. (나인로우파트너스(주)) and Owlview contributors · wind2sp@9rowpar.com",
+  "downloads": {
+    "setup": {
+      "url": "https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe",
+      "fileName": "Owlview-win64-setup.exe",
+      "size": "24.2 MB",
+      "sha256": "448a5a2a2af4b946c5bb31484ae62a18c5d9c9418390f3a24205f807987eed05"
+    },
+    "win": {
+      "url": "https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64.zip",
+      "fileName": "Owlview-win64.zip",
+      "size": "34.5 MB",
+      "sha256": "418fdf0afd9e662b36a1a2a39691b1fe7c32ce5e70f8f14692dd8222b9928bea"
+    }
+  }
+}

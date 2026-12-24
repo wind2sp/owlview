@@ -6,8 +6,8 @@ Hushpad·집사(Zipsa)와 같은 개인 개발자 계정(게시자 표시 이름
 | 항목 | 상태 |
 |---|---|
 | 패키지, 문구 4개 언어, 스크린샷, 그림 | 준비됨 |
-| 이름 예약과 `store_identity.json`의 `Name` | **할 일** |
-| 제출 | 할 일 |
+| 이름 예약 (`Owlview`, `뷰엉이 Owlview`) | 2026-12-24 완료. Store ID `9N7FGLB6QPT3`, 패키지 이름 `NinerowPartners.Owlview` |
+| 제출 1 (0.1.1) | 초안 작성 중 |
 
 ## 1. 이름 예약
 
@@ -34,10 +34,11 @@ python packaging\msix\make_msix.py
 |---|---|
 | 시장, 가격, 가시성 | 전체, 무료, 공개 |
 | 카테고리 | 사진 및 비디오 (Photo & video) |
-| 개인정보 처리방침 URL (필수) | https://github.com/wind2sp/owlview/blob/main/PRIVACY.md |
-| 웹 사이트 | https://github.com/wind2sp/owlview |
+| 개인정보 처리방침 URL (필수) | https://gdra.mycafe24.com/owlview/privacy.html |
+| 개인정보에 접근·수집·전송하나요? | 예. 사진 속 위치 좌표를 화면에 보여 주기 때문. 전송은 하지 않음 |
+| 웹 사이트 | https://gdra.mycafe24.com/owlview/ |
 | 지원 연락처 | https://github.com/wind2sp/owlview/issues |
-| 제품 선언 | '다른 드라이브에 설치', 'OneDrive 백업'만 기본값 켬. 나머지 끔 |
+| 제품 선언 | '다른 드라이브에 설치', 'OneDrive 백업'만 기본값 켬. 나머지 끔 (녹화·방송은 기본으로 켜져 있으니 끔) |
 | 시스템 요구 사항, 전화번호, 주소 | 비워 둠 |
 | 연령 등급 | 다른 모든 앱 유형, 이어지는 질문 모두 아니요 |
 | 패키지 | `dist\Owlview-<버전>.msix`, Windows 10/11 Desktop만 |

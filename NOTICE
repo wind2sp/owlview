@@ -1,0 +1,28 @@
+Owlview (뷰엉이)
+Copyright (C) 2026 NINEROW partners Co., Ltd. (나인로우파트너스(주)) and Owlview contributors
+
+Contact: wind2sp@9rowpar.com
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program (see the LICENSE file).  If not, see
+<https://www.gnu.org/licenses/>.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+The Owlview and 뷰엉이 names and logo belong to NINEROW partners Co., Ltd.
+Under section 7(e) of the GNU GPL v3, the license does not grant any
+right to use them. Forks and modified versions must use a different
+name and icon.
+
+Windows is a trademark of Microsoft Corporation; Qt is a trademark of
+The Qt Company Ltd. Owlview is not affiliated with them.

@@ -1,0 +1,5 @@
+* text=auto
+*.nsi text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

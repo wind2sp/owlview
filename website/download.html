@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>뷰엉이 Owlview 다운로드</title>
-<meta name="description" content="뷰엉이 Windows 설치 프로그램과 포터블 zip을 받는 곳. 무료이고 관리자 권한이 필요 없어요.">
+<meta name="description" content="Windows용 뷰엉이를 Microsoft Store, 설치 프로그램, 포터블 zip으로 받을 수 있어요. 무료이고 관리자 권한이 필요 없어요.">
 <meta property="og:title" content="뷰엉이 Owlview 다운로드">
-<meta property="og:description" content="뷰엉이 Windows 설치 프로그램과 포터블 zip을 받는 곳. 무료이고 관리자 권한이 필요 없어요.">
+<meta property="og:description" content="Windows용 뷰엉이를 Microsoft Store, 설치 프로그램, 포터블 zip으로 받을 수 있어요. 무료이고 관리자 권한이 필요 없어요.">
 <meta name="theme-color" content="#1C1B19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owlview">
@@ -30,8 +30,8 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
-<script src="assets/js/lang.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+<script src="assets/js/lang.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -70,9 +70,14 @@
 
       <div class="choices when-public">
         <div class="choice rec">
-          <h2>설치 프로그램 <span class="tag">권장</span></h2>
+          <h2>Microsoft Store <span class="tag">권장</span></h2>
+          <p>'Windows의 PC 보호' 창 없이 설치할 수 있어요. 업데이트는 Store가 해요.</p>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9N7FGLB6QPT3" rel="noopener">Microsoft Store에서 받기</a>
+        </div>
+        <div class="choice">
+          <h2>설치 프로그램</h2>
           <p>내 계정에만 설치하고 시작 메뉴에 등록해요. 관리자 권한은 필요 없어요.</p>
-          <a class="btn primary" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">설치 프로그램 받기</a>
+          <a class="btn" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">설치 프로그램 받기</a>
           <p class="file"><span data-dl-name="setup">Owlview-win64-setup.exe</span><span data-dl-size="setup"></span></p>
           <details class="sha"><summary>SHA-256</summary><code id="sha-setup" data-dl-sha="setup">공개될 때 표시돼요</code> <button class="btn small" type="button" data-copy="sha-setup" data-copied="복사했어요" hidden>복사</button></details>
         </div>
@@ -88,9 +93,9 @@
       <p class="release-link when-public"><a data-href="releaseUrl" href="https://github.com/wind2sp/owlview/releases/latest">GitHub에서 바뀐 점 보기</a></p>
 
       <div class="boxes">
-        <div class="box"><h3>처음 설치할 때</h3><ol><li>설치 프로그램을 받아 실행해요.</li><li>'Windows의 PC 보호' 창이 뜨면 <b>추가 정보 › 실행</b>을 눌러요.</li><li><b>설치</b>를 눌러요.</li></ol></div>
+        <div class="box"><h3>설치 프로그램으로 처음 설치할 때</h3><ol><li>설치 프로그램을 받아 실행해요.</li><li>'Windows의 PC 보호' 창이 뜨면 <b>추가 정보 › 실행</b>을 눌러요.</li><li><b>설치</b>를 눌러요.</li></ol></div>
         <div class="box"><h3>기본 앱으로 쓰기</h3><p>메뉴 › 설정 › 기본 앱으로 정하기를 누르면 Windows 설정이 열려요. 거기서 뷰엉이를 고르세요.</p></div>
-        <div class="box"><h3>업데이트</h3><p>하루 한 번 새 버전을 확인하고, 바뀐 점을 보여 준 뒤 설치할지 물어봐요. 설정에서 끌 수 있어요.</p></div>
+        <div class="box"><h3>업데이트</h3><p>설치 프로그램이나 zip으로 받은 뷰엉이는 하루 한 번 새 버전을 확인하고, 바뀐 점을 보여 준 뒤 설치할지 물어봐요. 설정에서 끌 수 있어요. Microsoft Store에서 받은 뷰엉이는 Store가 업데이트해요.</p></div>
         <div class="box"><h3>필요한 환경</h3><ul><li>Windows 10·11, 64비트</li><li>빈 공간 약 100MB</li></ul></div>
         <div class="box"><h3>받은 파일 확인</h3><p>PowerShell에서 <code>Get-FileHash 파일이름</code>을 실행해 위의 SHA-256 값과 같은지 보세요.</p></div>
         <div class="box"><h3>지우기</h3><p>Windows 설정 › 앱에서 Owlview를 제거하세요. 사진과 만화 파일은 그대로 남아요.</p></div>
@@ -127,6 +132,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=1" defer></script>
+<script src="assets/js/site.js?v=2" defer></script>
 </body>
 </html>

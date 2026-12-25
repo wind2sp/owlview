@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owlview のダウンロード</title>
-<meta name="description" content="Owlview の Windows 用インストーラーとポータブル zip。無料で、管理者権限は不要です。">
+<meta name="description" content="Owlview を Microsoft Store、インストーラー、ポータブル zip で入手できます。無料で、管理者権限は不要です。">
 <meta property="og:title" content="Owlview のダウンロード">
-<meta property="og:description" content="Owlview の Windows 用インストーラーとポータブル zip。無料で、管理者権限は不要です。">
+<meta property="og:description" content="Owlview を Microsoft Store、インストーラー、ポータブル zip で入手できます。無料で、管理者権限は不要です。">
 <meta name="theme-color" content="#1C1B19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owlview">
@@ -30,8 +30,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1">
-<script src="../assets/js/lang.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<script src="../assets/js/lang.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -70,9 +70,14 @@
 
       <div class="choices when-public">
         <div class="choice rec">
-          <h2>インストーラー <span class="tag">推奨</span></h2>
+          <h2>Microsoft Store <span class="tag">推奨</span></h2>
+          <p>「Windows によって PC が保護されました」の画面なしでインストールでき、アップデートは Store から届きます。</p>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9N7FGLB6QPT3" rel="noopener">Microsoft Store から入手</a>
+        </div>
+        <div class="choice">
+          <h2>インストーラー</h2>
           <p>現在のユーザーにだけインストールし、スタートメニューに登録します。管理者権限は不要です。</p>
-          <a class="btn primary" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">インストーラーをダウンロード</a>
+          <a class="btn" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">インストーラーをダウンロード</a>
           <p class="file"><span data-dl-name="setup">Owlview-win64-setup.exe</span><span data-dl-size="setup"></span></p>
           <details class="sha"><summary>SHA-256</summary><code id="sha-setup" data-dl-sha="setup">公開時に表示します</code> <button class="btn small" type="button" data-copy="sha-setup" data-copied="コピーしました" hidden>コピー</button></details>
         </div>
@@ -88,9 +93,9 @@
       <p class="release-link when-public"><a data-href="releaseUrl" href="https://github.com/wind2sp/owlview/releases/latest">GitHub で変更点を見る</a></p>
 
       <div class="boxes">
-        <div class="box"><h3>初めてのインストール</h3><ol><li>インストーラーをダウンロードして実行します。</li><li>「Windows によって PC が保護されました」と表示されたら、<b>詳細情報 › 実行</b>を選びます。</li><li><b>インストール</b>を選びます。</li></ol></div>
+        <div class="box"><h3>インストーラーで初めてインストールするとき</h3><ol><li>インストーラーをダウンロードして実行します。</li><li>「Windows によって PC が保護されました」と表示されたら、<b>詳細情報 › 実行</b>を選びます。</li><li><b>インストール</b>を選びます。</li></ol></div>
         <div class="box"><h3>既定のアプリにする</h3><p>メニュー › 設定 › 既定のアプリに設定を選ぶと Windows の設定が開きます。そこで Owlview を選んでください。</p></div>
-        <div class="box"><h3>アップデート</h3><p>1 日 1 回新しいバージョンを確認し、変更点を表示してからインストールするか確認します。設定でオフにできます。</p></div>
+        <div class="box"><h3>アップデート</h3><p>インストーラー版と zip 版は、1 日 1 回新しいバージョンを確認し、変更点を表示してからインストールするか確認します。設定でオフにできます。Microsoft Store から入手した場合は、Store がアップデートします。</p></div>
         <div class="box"><h3>動作環境</h3><ul><li>Windows 10・11、64 ビット</li><li>空き容量 約 100 MB</li></ul></div>
         <div class="box"><h3>ファイルの確認</h3><p>PowerShell で <code>Get-FileHash ファイル名</code> を実行し、上の SHA-256 値と同じか確認してください。</p></div>
         <div class="box"><h3>アンインストール</h3><p>Windows の設定 › アプリで Owlview をアンインストールします。写真やマンガのファイルはそのまま残ります。</p></div>
@@ -127,6 +132,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=1" defer></script>
+<script src="../assets/js/site.js?v=2" defer></script>
 </body>
 </html>

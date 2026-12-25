@@ -112,7 +112,7 @@ section.last { padding: 72px 0; }
 .dl-head h1 { font-size: 32px; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .choice { border: 1px solid var(--line); border-radius: 8px; padding: 22px; background: var(--card); }
-.choice.rec { border-color: var(--accent); }
+.choice.rec { border-color: var(--accent); grid-column: 1 / -1; }
 .choice h2 { font-size: 19px; margin: 0 0 6px; }
 .choice p { color: var(--text2); margin: 0 0 16px; font-size: 15px; }
 .choice .file { color: var(--muted); font-size: 13px; margin: 10px 0 4px; }

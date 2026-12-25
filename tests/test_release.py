@@ -34,6 +34,18 @@ class ReleaseTest(unittest.TestCase):
         nsi = (ROOT / "packaging/installer/owlview.nsi").read_text("utf-8")
         self.assertEqual(dict(re.findall(r'!insertmacro OwlviewUnregExt "(\.\w+)" "([\w.]+)"', nsi)), shell.TYPES)
 
+    def test_medium_icon_scales_as_a_whole(self):
+        """Store 로고는 중간 그림을 크게 그려 쓴다. 0.1.1에서는 얼굴만 64px 크기로 남았다."""
+        sys.path.insert(0, str(ROOT / "assets"))
+        import make_icon
+        from PIL import Image, ImageChops, ImageStat
+        def on_white(im):
+            return Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
+        base = on_white(make_icon.medium(64).done())
+        large = on_white(make_icon.medium(256).done()).resize((64, 64), Image.LANCZOS)
+        diff = ImageStat.Stat(ImageChops.difference(base, large)).mean
+        self.assertLess(max(diff), 6)
+
     def test_release_notes_exist(self):
         notes = json.loads((ROOT / f"docs/release-notes/{__version__}.json").read_text("utf-8"))
         self.assertEqual(set(notes), set(i18n.LANGS))

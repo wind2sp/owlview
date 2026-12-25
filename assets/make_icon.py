@@ -314,15 +314,16 @@ def medium(size=64):
     a = Art(size, None, 12)
     k = size / 64
     P = lambda d: [(x * k, y * k) for x, y in path(d)]
-    v = dict(ey=22, ex=(18.5, 35.5), hx=27, disc=9.5, ring=7.5, iris=6.5, pupil=4, px=1)
+    # 얼굴·발 좌표도 몸처럼 크기에 맞춰 키운다 (빠뜨리면 64px가 아닐 때 얼굴만 왼쪽 위에 작게 남는다)
+    v = dict(ey=22 * k, ex=(18.5 * k, 35.5 * k), hx=27 * k, disc=9.5 * k, ring=7.5 * k, iris=6.5 * k, pupil=4 * k, px=k)
     body = P('M 8 26 C 4 36 3 48 7 55 Q 8.5 59 14 59 L 42 59 Q 47 59 48 52 L 48 26 Z')
-    w, y1 = 3, 63
+    w, y1 = 3 * k, 63 * k
     for fx in (14, 27):
         for i in range(3):
-            x = fx + i * (w + 1)
-            a.fill(rect(x, y1 - 6, x + w, y1), F1); a.fill(rect(x, y1 - 1, x + w, y1), F2)
+            x = fx * k + i * (w + k)
+            a.fill(rect(x, y1 - 6 * k, x + w, y1), F1); a.fill(rect(x, y1 - k, x + w, y1), F2)
             if i < 2:
-                a.fill(rect(x + w, y1 - 6, x + w + 1, y1), mix(F2, F3, .5))
+                a.fill(rect(x + w, y1 - 6 * k, x + w + k, y1), mix(F2, F3, .5))
     a.fill(move(body, 0, 2 * k), K3); a.fill(body, (K1, K2, 90))
     a.fill(P('M 8 28 C 13 30 16 36 15.5 43 C 15 50 12 56 9 59 C 3 57 3 38 8 28 Z'), K0, 1, a.mask(body))
     at = (37 * k, 29 * k)
@@ -351,7 +352,7 @@ def medium(size=64):
     brow = a.mask([(0, 0), (0, lid), (v['ex'][0], lid)] + path(f'M {v["ex"][0]} {lid} Q {hx-1.5*k} {lid} {hx} {ey+2*k} Q {hx+1.5*k} {lid} {v["ex"][1]} {lid}') + [(size, lid), (size, 0)])
     brow = ImageChops.multiply(brow, hm)
     a.fill(brow, (K0, K1, 90))
-    a.rim(hm, 0, 1, KR)
+    a.rim(hm, 0, k, KR)
     a.fill([(hx, ey + 1.5 * k), (hx + 3 * k, ey + 5.5 * k), (hx, ey + 10 * k), (hx - 3 * k, ey + 5.5 * k)], K3)
     return a
 

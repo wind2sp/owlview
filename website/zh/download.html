@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载 Owlview</title>
-<meta name="description" content="下载 Owlview 的 Windows 安装程序或便携版 zip。免费，无需管理员权限。">
+<meta name="description" content="从 Microsoft Store 获取 Owlview，或下载安装程序和便携版 zip。免费，无需管理员权限。">
 <meta property="og:title" content="下载 Owlview">
-<meta property="og:description" content="下载 Owlview 的 Windows 安装程序或便携版 zip。免费，无需管理员权限。">
+<meta property="og:description" content="从 Microsoft Store 获取 Owlview，或下载安装程序和便携版 zip。免费，无需管理员权限。">
 <meta name="theme-color" content="#1C1B19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owlview">
@@ -30,8 +30,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1">
-<script src="../assets/js/lang.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<script src="../assets/js/lang.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -70,9 +70,14 @@
 
       <div class="choices when-public">
         <div class="choice rec">
-          <h2>安装程序 <span class="tag">推荐</span></h2>
+          <h2>Microsoft Store <span class="tag">推荐</span></h2>
+          <p>安装时不会出现“Windows 已保护你的电脑”提示，更新由 Microsoft Store 提供。</p>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9N7FGLB6QPT3" rel="noopener">从 Microsoft Store 获取</a>
+        </div>
+        <div class="choice">
+          <h2>安装程序</h2>
           <p>仅为当前用户安装，并添加到开始菜单。无需管理员权限。</p>
-          <a class="btn primary" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">下载安装程序</a>
+          <a class="btn" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">下载安装程序</a>
           <p class="file"><span data-dl-name="setup">Owlview-win64-setup.exe</span><span data-dl-size="setup"></span></p>
           <details class="sha"><summary>SHA-256</summary><code id="sha-setup" data-dl-sha="setup">发布时显示</code> <button class="btn small" type="button" data-copy="sha-setup" data-copied="已复制" hidden>复制</button></details>
         </div>
@@ -88,9 +93,9 @@
       <p class="release-link when-public"><a data-href="releaseUrl" href="https://github.com/wind2sp/owlview/releases/latest">在 GitHub 上查看更新内容</a></p>
 
       <div class="boxes">
-        <div class="box"><h3>首次安装</h3><ol><li>下载并运行安装程序。</li><li>如果出现“Windows 已保护你的电脑”，请选择<b>更多信息 › 仍要运行</b>。</li><li>选择<b>安装</b>。</li></ol></div>
+        <div class="box"><h3>首次使用安装程序安装</h3><ol><li>下载并运行安装程序。</li><li>如果出现“Windows 已保护你的电脑”，请选择<b>更多信息 › 仍要运行</b>。</li><li>选择<b>安装</b>。</li></ol></div>
         <div class="box"><h3>设为默认应用</h3><p>选择菜单 › 设置 › 设为默认应用，会打开 Windows 设置，在其中选择 Owlview。</p></div>
-        <div class="box"><h3>更新</h3><p>每天检查一次新版本，显示更新内容，并在安装前询问。可在设置中关闭。</p></div>
+        <div class="box"><h3>更新</h3><p>安装程序版和 zip 版每天检查一次新版本，显示更新内容，并在安装前询问。可在设置中关闭。从 Microsoft Store 获取的版本由 Store 更新。</p></div>
         <div class="box"><h3>系统要求</h3><ul><li>Windows 10 或 11，64 位</li><li>约 100 MB 可用空间</li></ul></div>
         <div class="box"><h3>核对文件</h3><p>在 PowerShell 中运行 <code>Get-FileHash 文件名</code>，与上面的 SHA-256 值比较。</p></div>
         <div class="box"><h3>卸载</h3><p>在 Windows 设置 › 应用中卸载 Owlview。照片和漫画文件不受影响。</p></div>
@@ -127,6 +132,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=1" defer></script>
+<script src="../assets/js/site.js?v=2" defer></script>
 </body>
 </html>

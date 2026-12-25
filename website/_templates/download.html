@@ -26,9 +26,14 @@
 
       <div class="choices when-public">
         <div class="choice rec">
-          <h2>{{dl.setupH}} <span class="tag">{{dl.recommended}}</span></h2>
+          <h2>Microsoft Store <span class="tag">{{dl.recommended}}</span></h2>
+          <p>{{dl.storeD}}</p>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9N7FGLB6QPT3" rel="noopener">{{dl.storeGet}}</a>
+        </div>
+        <div class="choice">
+          <h2>{{dl.setupH}}</h2>
           <p>{{dl.setupD}}</p>
-          <a class="btn primary" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">{{dl.setupGet}}</a>
+          <a class="btn" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">{{dl.setupGet}}</a>
           <p class="file"><span data-dl-name="setup">Owlview-win64-setup.exe</span><span data-dl-size="setup"></span></p>
           <details class="sha"><summary>SHA-256</summary><code id="sha-setup" data-dl-sha="setup">{{dl.hashPending}}</code> <button class="btn small" type="button" data-copy="sha-setup" data-copied="{{dl.copied|a}}" hidden>{{dl.copy}}</button></details>
         </div>

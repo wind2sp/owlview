@@ -98,11 +98,11 @@
     },
     {
      "q": "Windows shows “Windows protected your PC”.",
-     "a": "This appears because the files are not code-signed yet. Check the file against the SHA-256 value on the download page, then choose <b>More info › Run anyway</b>."
+     "a": "This appears because the files are not code-signed yet. Check the file against the SHA-256 value on the download page, then choose <b>More info › Run anyway</b>. The Microsoft Store version does not show this."
     },
     {
      "q": "Does it send my pictures or usage data?",
-     "a": "No. It goes online only to check for and download new versions. You can turn off the automatic check in Settings."
+     "a": "No. The installer and zip versions go online only to check for and download new versions, and you can turn off the automatic check in Settings. The Microsoft Store version does not go online."
     },
     {
      "q": "Can it open iPhone photos (HEIC) or RAR comics?",
@@ -112,17 +112,19 @@
   },
   "last": {
    "h2": "Get Owlview",
-   "p": "You can install it without administrator rights. There is also a zip that runs without installing."
+   "p": "You can install it without administrator rights. It is also in the Microsoft Store, and there is a zip that runs without installing."
   }
  },
  "dl": {
   "title": "Download Owlview",
-  "description": "Download the Owlview installer or portable zip for Windows. Free, no administrator rights needed.",
+  "description": "Get Owlview for Windows from the Microsoft Store, or download the installer or portable zip. Free, no administrator rights needed.",
   "h1": "Download Owlview",
   "version": "Version",
   "releasePending": "see GitHub",
   "license": "Free, GPL-3.0-or-later",
   "recommended": "Recommended",
+  "storeD": "Installs without the “Windows protected your PC” warning. Updates come through the Store.",
+  "storeGet": "Get it from Microsoft Store",
   "setupH": "Installer",
   "setupD": "Installs for your account only and adds a Start menu entry. No administrator rights needed.",
   "setupGet": "Download installer",
@@ -136,7 +138,7 @@
   "notice": "The download details could not be loaded. Please use the <a href=\"https://github.com/wind2sp/owlview/releases/latest\">GitHub releases page</a>.",
   "viewRelease": "See what changed on GitHub",
   "first": {
-   "h": "First install",
+   "h": "First install with the installer",
    "steps": [
     "Download and run the installer.",
     "If “Windows protected your PC” appears, choose <b>More info › Run anyway</b>.",
@@ -149,7 +151,7 @@
   },
   "auto": {
    "h": "Updates",
-   "p": "Owlview checks for a new version once a day, shows what changed and asks before installing. You can turn this off in Settings."
+   "p": "The installer and zip versions check for a new version once a day, show what changed and ask before installing. You can turn this off in Settings. If you got Owlview from the Microsoft Store, the Store updates it."
   },
   "req": {
    "h": "Requirements",

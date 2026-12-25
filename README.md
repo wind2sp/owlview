@@ -4,7 +4,7 @@
 
 A free, open-source image viewer for Windows that opens both photos and ZIP/CBZ comics. No ads, and free to use at work.
 
-[Download](https://github.com/wind2sp/owlview/releases/latest) · [한국어](#한국어)
+[Microsoft Store](https://apps.microsoft.com/detail/9N7FGLB6QPT3) · [Download from GitHub](https://github.com/wind2sp/owlview/releases/latest) · [한국어](#한국어)
 
 ![A photo in Owlview with the thumbnail strip and bottom bar](docs/screens/photo-en.png)
 
@@ -38,13 +38,14 @@ A free, open-source image viewer for Windows that opens both photos and ZIP/CBZ 
 
 ## Install
 
-Download `Owlview-win64-setup.exe` from [Releases](https://github.com/wind2sp/owlview/releases/latest) and run it. No administrator
+Get Owlview from the [Microsoft Store](https://apps.microsoft.com/detail/9N7FGLB6QPT3), which also keeps it up to date, or
+download `Owlview-win64-setup.exe` from [Releases](https://github.com/wind2sp/owlview/releases/latest) and run it. No administrator
 rights are needed. There is also a portable `Owlview-win64.zip`. Windows 10 and 11, 64-bit.
 
-The files are not code-signed yet, so Windows SmartScreen may show a warning the first time.
+The files on GitHub are not code-signed yet, so Windows SmartScreen may show a warning the first time.
 
-Owlview checks GitHub for a new version once a day and asks before it installs anything. You can turn this off in Menu › Settings.
-It sends no pictures, file names or usage data. See [PRIVACY.md](PRIVACY.md).
+The GitHub version checks for a new version once a day and asks before it installs anything. You can turn this off in Menu › Settings.
+Neither version sends pictures, file names or usage data. See [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
@@ -80,6 +81,7 @@ Code signing is described in [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
 
 HEIC, RAW, RAR, 7z는 아직 지원하지 않아요.
 
-하루 한 번 GitHub에서 새 버전을 확인하고, 설치하기 전에 물어봐요. 메뉴 › 설정에서 끌 수 있어요.
+GitHub에서 받은 뷰엉이는 하루 한 번 새 버전을 확인하고, 설치하기 전에 물어봐요. 메뉴 › 설정에서 끌 수 있어요.
+Microsoft Store에서 받은 뷰엉이는 Store가 업데이트해요.
 
-[다운로드](https://github.com/wind2sp/owlview/releases/latest) · 문의 wind2sp@9rowpar.com
+[Microsoft Store에서 받기](https://apps.microsoft.com/detail/9N7FGLB6QPT3) · [GitHub에서 받기](https://github.com/wind2sp/owlview/releases/latest) · 문의 wind2sp@9rowpar.com

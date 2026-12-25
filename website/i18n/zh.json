@@ -98,11 +98,11 @@
     },
     {
      "q": "首次运行时显示“Windows 已保护你的电脑”。",
-     "a": "这是因为文件还没有代码签名。请先用下载页面上的 SHA-256 值核对文件，再选择<b>更多信息 › 仍要运行</b>。"
+     "a": "这是因为文件还没有代码签名。请先用下载页面上的 SHA-256 值核对文件，再选择<b>更多信息 › 仍要运行</b>。从 Microsoft Store 获取的版本不会出现此提示。"
     },
     {
      "q": "会发送图片或使用数据吗？",
-     "a": "不会。仅在检查和下载新版本时联网，可在设置中关闭自动检查。"
+     "a": "不会。安装程序版和 zip 版仅在检查和下载新版本时联网，可在设置中关闭自动检查。Microsoft Store 版不会联网。"
     },
     {
      "q": "能打开 iPhone 照片 (HEIC) 或 RAR 漫画吗？",
@@ -112,17 +112,19 @@
   },
   "last": {
    "h2": "获取 Owlview",
-   "p": "安装无需管理员权限，另有免安装的 zip 版本。"
+   "p": "安装无需管理员权限，也可从 Microsoft Store 获取，另有免安装的 zip 版本。"
   }
  },
  "dl": {
   "title": "下载 Owlview",
-  "description": "下载 Owlview 的 Windows 安装程序或便携版 zip。免费，无需管理员权限。",
+  "description": "从 Microsoft Store 获取 Owlview，或下载安装程序和便携版 zip。免费，无需管理员权限。",
   "h1": "下载 Owlview",
   "version": "版本",
   "releasePending": "请在 GitHub 上查看",
   "license": "免费，GPL-3.0-or-later",
   "recommended": "推荐",
+  "storeD": "安装时不会出现“Windows 已保护你的电脑”提示，更新由 Microsoft Store 提供。",
+  "storeGet": "从 Microsoft Store 获取",
   "setupH": "安装程序",
   "setupD": "仅为当前用户安装，并添加到开始菜单。无需管理员权限。",
   "setupGet": "下载安装程序",
@@ -136,7 +138,7 @@
   "notice": "无法加载下载信息，请从 <a href=\"https://github.com/wind2sp/owlview/releases/latest\">GitHub 发布页面</a>下载。",
   "viewRelease": "在 GitHub 上查看更新内容",
   "first": {
-   "h": "首次安装",
+   "h": "首次使用安装程序安装",
    "steps": [
     "下载并运行安装程序。",
     "如果出现“Windows 已保护你的电脑”，请选择<b>更多信息 › 仍要运行</b>。",
@@ -149,7 +151,7 @@
   },
   "auto": {
    "h": "更新",
-   "p": "每天检查一次新版本，显示更新内容，并在安装前询问。可在设置中关闭。"
+   "p": "安装程序版和 zip 版每天检查一次新版本，显示更新内容，并在安装前询问。可在设置中关闭。从 Microsoft Store 获取的版本由 Store 更新。"
   },
   "req": {
    "h": "系统要求",

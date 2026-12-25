@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Owlview</title>
-<meta name="description" content="Download the Owlview installer or portable zip for Windows. Free, no administrator rights needed.">
+<meta name="description" content="Get Owlview for Windows from the Microsoft Store, or download the installer or portable zip. Free, no administrator rights needed.">
 <meta property="og:title" content="Download Owlview">
-<meta property="og:description" content="Download the Owlview installer or portable zip for Windows. Free, no administrator rights needed.">
+<meta property="og:description" content="Get Owlview for Windows from the Microsoft Store, or download the installer or portable zip. Free, no administrator rights needed.">
 <meta name="theme-color" content="#1C1B19">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owlview">
@@ -30,8 +30,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/site.css?v=1">
-<script src="../assets/js/lang.js?v=1"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<script src="../assets/js/lang.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,9 +70,14 @@
 
       <div class="choices when-public">
         <div class="choice rec">
-          <h2>Installer <span class="tag">Recommended</span></h2>
+          <h2>Microsoft Store <span class="tag">Recommended</span></h2>
+          <p>Installs without the “Windows protected your PC” warning. Updates come through the Store.</p>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9N7FGLB6QPT3" rel="noopener">Get it from Microsoft Store</a>
+        </div>
+        <div class="choice">
+          <h2>Installer</h2>
           <p>Installs for your account only and adds a Start menu entry. No administrator rights needed.</p>
-          <a class="btn primary" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">Download installer</a>
+          <a class="btn" data-dl="setup" href="https://github.com/wind2sp/owlview/releases/latest/download/Owlview-win64-setup.exe">Download installer</a>
           <p class="file"><span data-dl-name="setup">Owlview-win64-setup.exe</span><span data-dl-size="setup"></span></p>
           <details class="sha"><summary>SHA-256</summary><code id="sha-setup" data-dl-sha="setup">Shown at release</code> <button class="btn small" type="button" data-copy="sha-setup" data-copied="Copied" hidden>Copy</button></details>
         </div>
@@ -88,9 +93,9 @@
       <p class="release-link when-public"><a data-href="releaseUrl" href="https://github.com/wind2sp/owlview/releases/latest">See what changed on GitHub</a></p>
 
       <div class="boxes">
-        <div class="box"><h3>First install</h3><ol><li>Download and run the installer.</li><li>If “Windows protected your PC” appears, choose <b>More info › Run anyway</b>.</li><li>Choose <b>Install</b>.</li></ol></div>
+        <div class="box"><h3>First install with the installer</h3><ol><li>Download and run the installer.</li><li>If “Windows protected your PC” appears, choose <b>More info › Run anyway</b>.</li><li>Choose <b>Install</b>.</li></ol></div>
         <div class="box"><h3>Make it the default app</h3><p>Menu › Settings › Set as default app opens Windows Settings. Pick Owlview there.</p></div>
-        <div class="box"><h3>Updates</h3><p>Owlview checks for a new version once a day, shows what changed and asks before installing. You can turn this off in Settings.</p></div>
+        <div class="box"><h3>Updates</h3><p>The installer and zip versions check for a new version once a day, show what changed and ask before installing. You can turn this off in Settings. If you got Owlview from the Microsoft Store, the Store updates it.</p></div>
         <div class="box"><h3>Requirements</h3><ul><li>Windows 10 or 11, 64-bit</li><li>About 100 MB of free space</li></ul></div>
         <div class="box"><h3>Check the file</h3><p>Run <code>Get-FileHash filename</code> in PowerShell and compare it with the SHA-256 value above.</p></div>
         <div class="box"><h3>Uninstall</h3><p>Remove Owlview in Windows Settings › Apps. Your photos and comics are not touched.</p></div>
@@ -127,6 +132,6 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=1" defer></script>
+<script src="../assets/js/site.js?v=2" defer></script>
 </body>
 </html>
